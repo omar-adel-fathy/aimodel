@@ -1,0 +1,12 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data and Models
+visualfram/data/*.pt
+visualfram/models/*.pth
+
+# OS generated files
+.DS_Store
+Thumbs.db
