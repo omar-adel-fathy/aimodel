@@ -14,4 +14,42 @@ The system is built on five key pillars:
 
 ## Getting Started
 
-(Instructions to be added)
+### Prerequisites
+
+Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+### Usage
+
+1. **Scene Graph**: Create and populate a scene graph.
+2. **World Model**: Initialize the GNN-based physics engine.
+3. **Renderer**: Use the Diffusers-based renderer for visualization.
+
+```python
+from src.scene import SceneGraph
+from src.world_model import GNNWorldModel
+from src.rendering import DiffusersRenderer
+
+# Initialize Scene
+scene = SceneGraph()
+scene.add_object("obj1", {"position": [0, 0, 0], "color": [1, 0, 0]})
+
+# Run Physics
+model = GNNWorldModel()
+state = scene.to_torch_geometric()
+next_state = model.step(state)
+
+# Render
+renderer = DiffusersRenderer()
+image = renderer.render_image(next_state, "A futuristic scene")
+image.save("output.png")
+```
+
+### Testing
+
+Run integration tests:
+```bash
+PYTHONPATH=. python3 tests/test_integration.py
+```
